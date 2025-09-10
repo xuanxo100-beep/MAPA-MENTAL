@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental - Ciudadanía Intercultural</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+        }
+
+        .titulo {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .mapa-mental {
+            position: relative;
+            width: 1400px;
+            height: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .linea {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            height: 2px;
+            transform-origin: left center;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .nodo {
+            position: absolute;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.3);
+            z-index: 10;
+        }
+
+        .nodo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .nodo.central {
+            background: linear-gradient(135deg, #4834d4, #686de0);
+            font-size: 1.4rem;
+            padding: 25px 35px;
+            top: 450px;
+            left: 600px;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+        }
+
+        .nodo.concepto {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            font-size: 1.1rem;
+            width: 180px;
+        }
+
+        .nodo.ejemplo {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            font-size: 0.95rem;
+            width: 160px;
+        }
+
+        .nodo.derecho {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            font-size: 1rem;
+            width: 170px;
+        }
+
+        /* Posicionamiento específico */
+        .ciudadania { top: 200px; left: 300px; }
+        .derechos { top: 200px; right: 300px; }
+        .intercultural { top: 700px; left: 600px; transform: translateX(-50%); }
+
+        .igualdad { top: 100px; right: 150px; }
+        .participacion { top: 300px; right: 50px; }
+        .no-discriminacion { top: 150px; right: 500px; }
+
+        .musica { top: 600px; left: 100px; }
+        .gastronomia { top: 750px; left: 200px; }
+        .festivales { top: 800px; left: 400px; }
+        .arguedas { top: 650px; left: 950px; }
+        .defensoría { top: 750px; right: 150px; }
+
+        .info-panel {
+            position: fixed;
+            top: 50%;
+            right: -400px;
+            transform: translateY(-50%);
+            width: 350px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: right 0.5s ease;
+            backdrop-filter: blur(10px);
+            color: #333;
+            z-index: 100;
+        }
+
+        .info-panel.active {
+            right: 20px;
+        }
+
+        .close-btn {
+            float: right;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .instrucciones {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            color: #333;
+            font-size: 0.9rem;
+            z-index: 50;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1500px) {
+            .mapa-mental { width: 100%; height: 800px; }
+            .titulo { font-size: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nodo { font-size: 0.8rem; padding: 10px 15px; width: auto !important; }
+            .nodo.central { font-size: 1.1rem; padding: 20px 25px; }
+            .info-panel { width: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="titulo">Mapa Mental: Ciudadanía Intercultural</h1>
+        
+        <div class="mapa-mental">
+            <!-- Nodo Central -->
+            <div class="nodo central" data-info="central">
+                CIUDADANÍA<br>INTERCULTURAL
+            </div>
+
+            <!-- Conceptos Principales -->
+            <div class="nodo concepto ciudadania" data-info="ciudadania">
+                CIUDADANÍA
+            </div>
+            
+            <div class="nodo concepto derechos" data-info="derechos">
+                DERECHOS DE<br>CIUDADANÍA
+            </div>
+            
+            <div class="nodo concepto intercultural" data-info="intercultural">
+                INTERCULTURALIDAD
+            </div>
+
+            <!-- Derechos específicos -->
+            <div class="nodo derecho igualdad" data-info="igualdad">
+                Derecho a la<br>Igualdad
+            </div>
+            
+            <div class="nodo derecho participacion" data-info="participacion">
+                Participación<br>Ciudadana
+            </div>
+            
+            <div class="nodo derecho no-discriminacion" data-info="discriminacion">
+                No<br>Discriminación
+            </div>
+
+            <!-- Ejemplos Peruanos -->
+            <div class="nodo ejemplo musica" data-info="musica">
+                Música<br>Folklórica
+            </div>
+            
+            <div class="nodo ejemplo gastronomia" data-info="gastronomia">
+                Gastronomía<br>Multicultural
+            </div>
+            
+            <div class="nodo ejemplo festivales" data-info="festivales">
+                Festivales<br>Regionales
+            </div>
+            
+            <div class="nodo ejemplo arguedas" data-info="arguedas">
+                Legado de<br>J.M. Arguedas
+            </div>
+            
+            <div class="nodo ejemplo defensoría" data-info="defensoría">
+                Defensoría<br>del Pueblo
+            </div>
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <button class="close-btn" onclick="closeInfo()">&times;</button>
+            <div id="infoContent"></div>
+        </div>
+
+        <div class="instrucciones">
+            <strong>Instrucciones:</strong><br>
+            Haz clic en cualquier nodo para ver información detallada
+        </div>
+    </div>
+
+    <script>
+        const informacion = {
+            central: {
+                titulo: "Ciudadanía Intercultural",
+                contenido: "Implica la interacción y diálogo entre diversos actores y culturas, basada en principios éticos que reafirman la dignidad y respeto hacia los diversos modelos de expresión cultural y sus patrones identitarios. Es vivir de forma armoniosa respetando la cultura, cosmovisión y un trato igual para todos."
+            },
+            ciudadania: {
+                titulo: "Ciudadanía",
+                contenido: "Concepto que establece que todos somos iguales ante la ley, con derechos y deberes que cumplir dentro de la sociedad y el Estado. Permite reconocer al 'otro' como un ciudadano en las mismas condiciones, con algo en común que nos une a todos."
+            },
+            derechos: {
+                titulo: "Derechos de Ciudadanía",
+                contenido: "Conjunto de derechos fundamentales reconocidos por la Constitución y tratados internacionales, incluyendo el derecho a la participación en asuntos públicos, igualdad ante la ley, y no discriminación por origen, raza, sexo, idioma, religión u opinión."
+            },
+            intercultural: {
+                titulo: "Interculturalidad",
+                contenido: "Proceso de reconocimiento del valor de la diversidad cultural, que se manifiesta en espacios donde las culturas múltiples se relacionan de manera a veces armoniosa, a veces conflictiva, sin que ninguna sea considerada paradigma de las demás."
+            },
+            igualdad: {
+                titulo: "Derecho a la Igualdad",
+                contenido: "Establecido en el Art. 2, inc. 2 de la Constitución: 'Toda persona tiene derecho a la igualdad ante la ley. Nadie debe ser discriminado por motivo de origen, raza, sexo, idioma, religión, opinión, condición económica o de cualquier otra índole.'"
+            },
+            participacion: {
+                titulo: "Participación Ciudadana",
+                contenido: "Derecho fundamental reconocido en el Art. 31 de la Constitución: 'Los ciudadanos tienen derecho a participar en los asuntos públicos mediante referéndum; iniciativa legislativa; remoción o revocación de autoridades y demanda de rendición de cuentas.'"
+            },
+            discriminacion: {
+                titulo: "No Discriminación",
+                contenido: "Principio constitucional que prohíbe todo trato diferente e injustificado. Sin embargo, la realidad demuestra que existe una serie de desigualdades en la sociedad peruana que requieren medidas específicas para lograr una igualdad material."
+            },
+            musica: {
+                titulo: "Música Folklórica",
+                contenido: "José María Arguedas fue pionero en traer por primera vez a Lima los primeros cantantes y grupos folclóricos, presentándolos en el Coliseo Cerrado del Puente del Ejército. Hoy la música tradicional es parte valorada de nuestra identidad nacional."
+            },
+            gastronomia: {
+                titulo: "Gastronomía Multicultural",
+                contenido: "La comida peruana refleja la diversidad cultural del país, fusionando tradiciones indígenas, criollas, chinas, japonesas, italianas y de otros grupos migrantes. Lo que antes era minusvalorado ahora es parte de lo cotidiano y aceptado."
+            },
+            festivales: {
+                titulo: "Festivales Regionales",
+                contenido: "Las fiestas tradicionales de diferentes regiones del Perú representan la riqueza cultural del país. Estos eventos permiten el intercambio cultural y fortalecen la identidad nacional respetando la diversidad local."
+            },
+            arguedas: {
+                titulo: "Legado de J.M. Arguedas",
+                contenido: "En su novela 'Todas las sangres', Arguedas propuso una forma de encarar la modernidad respetando las culturas. Soñó con un país donde las diferencias conviven de modo creativo, aunque complejo, evidenciando el drama de la identidad mestiza peruana."
+            },
+            defensoría: {
+                titulo: "Defensoría del Pueblo",
+                contenido: "Órgano constitucional autónomo encargado de defender los derechos constitucionales y fundamentales de la persona y comunidad, supervisar el cumplimiento de deberes de la administración estatal y la adecuada prestación de servicios públicos."
+            }
+        };
+
+        function mostrarInfo(tipo) {
+            const panel = document.getElementById('infoPanel');
+            const content = document.getElementById('infoContent');
+            const info = informacion[tipo];
+            
+            content.innerHTML = `
+                <h3 style="color: #4834d4; margin-bottom: 15px;">${info.titulo}</h3>
+                <p style="line-height: 1.6; text-align: justify;">${info.contenido}</p>
+            `;
+            
+            panel.classList.add('active');
+        }
+
+        function closeInfo() {
+            document.getElementById('infoPanel').classList.remove('active');
+        }
+
+        function crearLinea(desde, hasta) {
+            const linea = document.createElement('div');
+            linea.className = 'linea';
+            
+            const desdeRect = desde.getBoundingClientRect();
+            const hastaRect = hasta.getBoundingClientRect();
+            const mapaRect = document.querySelector('.mapa-mental').getBoundingClientRect();
+            
+            const x1 = desdeRect.left + desdeRect.width/2 - mapaRect.left;
+            const y1 = desdeRect.top + desdeRect.height/2 - mapaRect.top;
+            const x2 = hastaRect.left + hastaRect.width/2 - mapaRect.left;
+            const y2 = hastaRect.top + hastaRect.height/2 - mapaRect.top;
+            
+            const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+            
+            linea.style.left = x1 + 'px';
+            linea.style.top = y1 + 'px';
+            linea.style.width = length + 'px';
+            linea.style.transform = `rotate(${angle}deg)`;
+            
+            // Insertar las líneas ANTES que los nodos en el DOM
+            const mapaContainer = document.querySelector('.mapa-mental');
+            const primerNodo = mapaContainer.querySelector('.nodo');
+            mapaContainer.insertBefore(linea, primerNodo);
+        }
+
+        function crearLineas() {
+            const conexiones = [
+                {from: '.central', to: '.ciudadania'},
+                {from: '.central', to: '.derechos'},
+                {from: '.central', to: '.intercultural'},
+                {from: '.derechos', to: '.igualdad'},
+                {from: '.derechos', to: '.participacion'},
+                {from: '.derechos', to: '.no-discriminacion'},
+                {from: '.intercultural', to: '.musica'},
+                {from: '.intercultural', to: '.gastronomia'},
+                {from: '.intercultural', to: '.festivales'},
+                {from: '.intercultural', to: '.arguedas'},
+                {from: '.central', to: '.defensoría'}
+            ];
+
+            conexiones.forEach(conn => {
+                const fromEl = document.querySelector(conn.from);
+                const toEl = document.querySelector(conn.to);
+                
+                if (fromEl && toEl) {
+                    crearLinea(fromEl, toEl);
+                }
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const nodos = document.querySelectorAll('.nodo');
+            
+            nodos.forEach(nodo => {
+                nodo.addEventListener('click', function() {
+                    const tipo = this.getAttribute('data-info');
+                    mostrarInfo(tipo);
+                });
+            });
+
+            // Crear líneas DESPUÉS de que se carguen los nodos
+            setTimeout(crearLineas, 100);
+        });
+
+        // Cerrar panel con Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeInfo();
+            }
+        });
+    </script>
+</body>
+</html>
